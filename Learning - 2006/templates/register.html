@@ -1,0 +1,23 @@
+<!--
+    templateType: page
+    isAvailableForNewContent: true
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+
+<section class="register-page">
+
+    <div class="content-wrapper">
+
+        <h1>Create Account</h1>
+
+        {% module "register_form",
+            path="/Learning - 2006/modules/register-form.module"
+        %}
+
+    </div>
+
+</section>
+
+{% endblock %}

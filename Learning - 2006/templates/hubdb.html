@@ -1,0 +1,246 @@
+  <!--
+    templateType: page
+    isAvailableForNewContent: true
+    label: HubDB Listing + Detail with Pagination
+    -->
+
+  {% extends "./layouts/base.html" %}
+
+  {% block body %}
+  <div class="body-container body-container--hubdb">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    {% set table_id = 2081324777 %}
+    {% set row = dynamic_page_hubdb_row %}
+
+    <div class="max-w-7xl mx-auto px-4 py-10">
+
+      {% if row %}
+      <!-- ========================= -->
+      <!-- 🔹 DETAIL PAGE -->
+      <!-- ========================= -->
+
+      <div class="grid md:grid-cols-2 gap-10">
+
+        <!-- Image -->
+        <div>
+          <img src="{{ row.image_link }}" alt="{{ row.name }}" class="w-full rounded-xl shadow">
+        </div>
+
+        <!-- Content -->
+        <div>
+          <h1 class="text-3xl font-bold mb-4">{{ row.name }}</h1>
+
+          <p class="text-gray-600 mb-4">
+            {{ row.short_description }}
+          </p>
+
+          <!-- Categories -->
+          <div class="text-sm text-gray-500 mb-4">
+            {% for category in row.main_category %}{{ category.label }}{% if not loop.last %} | {% endif %}{% endfor %} > {{ row.subcategory_lvl1 }} > {{ row.subcategory_level2.label }}
+          </div>
+
+          <!-- Features -->
+          {% if row.features %}
+          <div class="mb-6">
+            <h3 class="font-semibold mb-2">Features</h3>
+            <div class="text-sm text-gray-700">
+              {{ row.features.label }}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- PDF -->
+          {% if row.pdf_link %}
+          <a href="{{ row.pdf_link.url }}" target="_blank"
+             class="inline-block bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Download PDF
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Full Description -->
+      <div class="mt-12">
+        <h2 class="text-2xl font-semibold mb-4">Product Details</h2>
+        <div class="prose max-w-none">
+          {{ row.full_description }}
+        </div>
+      </div>
+      <!-- Dealer card -->
+  {% if row.dealers %}
+  <div class="mt-12">
+    <h2 class="text-xl font-semibold mb-4">Dealers</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      {% for dealer in row.dealers %}
+      <div class="border p-4 rounded-lg shadow hover:shadow-md">
+
+        <!-- Dealer Name -->
+        <h3 class="font-medium text-lg mb-2">
+          {{ dealer.dealer_name }}
+        </h3>
+
+        <!-- Industry (Dropdown) -->
+        {% if dealer.industry %}
+        <p class="text-sm text-gray-500 mb-1">
+          Industry: {% for industry in dealer.industry %}{{ industry.label }}{% endfor %}
+        </p>
+        {% endif %}
+
+        <!-- Region (Dropdown) -->
+        {% if dealer.region_key %}
+        <p class="text-sm text-gray-500 mb-1">
+          Region: {% for region in dealer.region_key %}{{ region.label }}{% endfor %}
+        </p>
+        {% endif %}
+
+        <!-- Sub Region (Dropdown) -->
+        {% if dealer.sub_region %}
+        <p class="text-sm text-gray-500 mb-1">
+          Sub Region: {{ dealer.sub_region.label }}
+        </p>
+        {% endif %}
+
+        <!-- Country -->
+        {% if dealer.country %}
+        <p class="text-sm text-gray-500 mb-1">
+          Country: {{ dealer.country }}
+        </p>
+        {% endif %}
+
+        <!-- Phone -->
+        {% if dealer.phone %}
+        <p class="text-sm text-gray-600">
+          📞 {{ dealer.phone }}
+        </p>
+        {% endif %}
+
+        <!-- Email -->
+        {% if dealer.email %}
+        <p class="text-sm text-blue-600">
+          {{ dealer.email }}
+        </p>
+        {% endif %}
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+  {% endif %}
+      <!-- Related Products -->
+      {% if row.related_products %}
+      <div class="mt-12">
+        <h2 class="text-xl font-semibold mb-4">Related Products</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {% for rel in row.related_products %}
+          <a href="{{ request.path }}/{{ rel.slug }}"
+             class="border p-4 rounded-lg hover:shadow">
+            <h3 class="font-medium">{{ rel.name }}</h3>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% else %}
+      <!-- ========================= -->
+      <!-- 🔹 LISTING PAGE -->
+      <!-- ========================= -->
+
+      <h1 class="text-3xl font-bold mb-8">Product Listing</h1>
+
+      {# ---------------- Pagination Setup ---------------- #}
+      {% set limit = 9 %}
+      {% set page = request.query_dict.page|int or 1 %}
+      {% set offset = (page - 1) * limit %}
+
+      {# Get total rows efficiently #}
+      {% set table_info = hubdb_table(table_id) %}
+      {% set total = table_info.row_count %}
+      {% set total_pages = (total / limit)|round(0, 'ceil') %}
+
+      {# Fetch paginated rows #}
+      {% set products = hubdb_table_rows(table_id, "limit=" ~ limit ~ "&offset=" ~ offset) %}
+
+      <!-- Product Grid -->
+      <div class="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
+
+        {% for item in products %}
+        <a href="{{ request.path }}/{{ item.slug }}"
+           class="block border rounded-xl overflow-hidden shadow hover:shadow-lg transition hover:decoration-none">
+
+          <!-- Image -->
+          <img src="{{ item.image_link }}" alt="{{ item.name }}"
+               class="w-full h-48 object-cover">
+
+          <!-- Content -->
+          <div class="p-4">
+            <h2 class="text-lg font-semibold mb-2">{{ item.name }}</h2>
+
+            <p class="text-sm text-gray-600 mb-3">
+              {{ item.short_description|truncate(100) }}
+            </p>
+
+            <div class="text-xs text-gray-500">
+              <p>
+                Main category: {{ item.main_category.label }} <br>
+                Sub category: {{ item.subcategory_lvl1 }}
+              </p>
+            </div>
+          </div>
+
+        </a>
+        {% endfor %}
+
+      </div>
+
+      <!-- ========================= -->
+      <!-- 🔹 PAGINATION UI -->
+      <!-- ========================= -->
+
+      {% if total_pages > 1 %}
+      <div class="flex justify-center mt-10 flex-wrap gap-2">
+
+        {# Prev #}
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}"
+           class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">
+          Prev
+        </a>
+        {% endif %}
+
+        {# Page Numbers #}
+        {% for p in range(1, total_pages + 1) %}
+        <a href="?page={{ p }}"
+           class="px-4 py-2 rounded
+                  {% if p == page %}
+                  bg-blue-600 text-white
+                  {% else %}
+                  bg-gray-200 hover:bg-gray-300
+                  {% endif %}">
+          {{ p }}
+        </a>
+        {% endfor %}
+
+        {# Next #}
+        {% if page < total_pages %}
+        <a href="?page={{ page + 1 }}"
+           class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">
+          Next
+        </a>
+        {% endif %}
+
+      </div>
+      {% endif %}
+
+      {% endif %}
+
+    </div>
+  </div>
+  {% endblock %}

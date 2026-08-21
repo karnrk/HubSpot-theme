@@ -1,0 +1,184 @@
+[ {
+  "id" : "d1f34704-faae-3d1c-855f-45226d0e84c4",
+  "name" : "show_hide_module",
+  "label" : "Show/Hide module",
+  "required" : false,
+  "locked" : false,
+  "display" : "toggle",
+  "type" : "boolean",
+  "display_width" : null,
+  "default" : true
+}, {
+  "id" : "887284eb-756c-e01c-1af3-e91835488044",
+  "name" : "heading",
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "Not more than 20 characters",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null,
+  "default" : "Banner Heading"
+}, {
+  "id" : "c92a9347-984d-0014-fa64-d3be2e088400",
+  "name" : "cards",
+  "label" : "Cards",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : null,
+    "sorting_label_field" : "1ea32f52-287d-ebad-7752-08a2bf8c8358",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "1ea32f52-287d-ebad-7752-08a2bf8c8358",
+    "name" : "card_title",
+    "label" : "Card title",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Card title 1"
+  }, {
+    "id" : "c51c2372-3b5c-2349-3444-6b3191bfd940",
+    "name" : "image",
+    "label" : "Image",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "display_width" : null,
+    "default" : {
+      "size_type" : "auto",
+      "src" : "https://245286409.fs1.hubspotusercontent-na2.net/hubfs/245286409/IMG_5786-1.webp",
+      "alt" : "IMG_5786-1",
+      "loading" : "lazy",
+      "width" : 500,
+      "height" : 375,
+      "max_width" : 500,
+      "max_height" : 375
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ {
+    "card_title" : "Card title 1",
+    "image" : {
+      "size_type" : "auto",
+      "src" : "https://245286409.fs1.hubspotusercontent-na2.net/hubfs/245286409/IMG_5786-1.webp",
+      "alt" : "IMG_5786-1",
+      "loading" : "lazy",
+      "width" : 500,
+      "height" : 375,
+      "max_width" : 500,
+      "max_height" : 375
+    }
+  }, {
+    "card_title" : "Card title 1",
+    "image" : {
+      "size_type" : "auto",
+      "src" : "https://245286409.fs1.hubspotusercontent-na2.net/hubfs/245286409/IMG_5786-1.webp",
+      "alt" : "IMG_5786-1",
+      "loading" : "lazy",
+      "width" : 500,
+      "height" : 375,
+      "max_width" : 500,
+      "max_height" : 375
+    }
+  }, {
+    "card_title" : "Card title 1",
+    "image" : {
+      "size_type" : "auto",
+      "src" : "https://245286409.fs1.hubspotusercontent-na2.net/hubfs/245286409/IMG_5786-1.webp",
+      "alt" : "IMG_5786-1",
+      "loading" : "lazy",
+      "width" : 500,
+      "height" : 375,
+      "max_width" : 500,
+      "max_height" : 375
+    }
+  } ]
+}, {
+  "id" : "4eb7b1ee-9e25-e96a-107b-ac690e348c37",
+  "name" : "button_type",
+  "label" : "Button Type",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "std", "Standard button" ], [ "cta", "Call To Action" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null,
+  "default" : "std"
+}, {
+  "id" : "9ab9da2d-38f8-a1b9-59eb-738e425251aa",
+  "name" : "standard_button",
+  "label" : "Standard button",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : null,
+    "controlling_field_path" : "button_type",
+    "controlling_value_regex" : "std",
+    "property" : null,
+    "operator" : "EQUAL",
+    "access" : null
+  },
+  "children" : [ {
+    "id" : "aa02ce62-4959-feb8-bb92-dd9075ad4870",
+    "name" : "text",
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Button"
+  }, {
+    "id" : "0d2c975a-fb67-846b-2f86-78f81e95f5ee",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER", "PAYMENT" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : {
+    "text" : "Button",
+    "link" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  }
+} ]

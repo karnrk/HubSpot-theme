@@ -1,0 +1,51 @@
+{% if module.show_hide_module %}
+  {% if module.heading %}
+  <h1>
+    {{ module.heading |truncate(20,false,'...') }}
+  </h1>
+  {% endif %}
+
+  {% for item in module.cards %}
+  <div class="post-item">
+    <h3>
+      {{ item.card_title }}
+    </h3>
+    {% if item.image.src %}
+    {% set sizeAttrs = 'width="{{ item.image.width|escape_attr }}" height="{{ item.image.height|escape_attr }}"' %}
+    {% if item.image.size_type == 'auto' %}
+    {% set sizeAttrs = 'width="{{ item.image.width|escape_attr }}" height="{{ item.image.height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% elif item.image.size_type == 'auto_custom_max' %}
+    {% set sizeAttrs = 'width="{{ item.image.max_width|escape_attr }}" height="{{ item.image.max_height|escape_attr }}" style="max-width: 100%; height: auto;"' %}
+    {% endif %}
+    {% set loadingAttr = item.image.loading != 'disabled' ? 'loading="{{ item.image.loading|escape_attr }}"' : '' %}
+    <img src="{{ item.image.src|escape_url }}" alt="{{ item.image.alt|escape_attr }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% if module.button_type == 'std'%}
+
+{% set href = module.standard_button.link.url.href %}
+{% if module.standard_button.link.url.type is equalto "EMAIL_ADDRESS" %}
+  {% set href = "mailto:" + href %}
+{% elif module.standard_button.link.url.type is equalto "PHONE_NUMBER" %}
+  {% set href = "tel:" + href %}
+{% endif %}
+<a
+  {% if module.standard_button.link.url.type is equalto "CALL_TO_ACTION"  %}
+    href="{{ href }}" {# The href here is not escaped as it is not editable and functions as a JavaScript call to the associated CTA #}
+  {% else %}
+    href="{{ href|escape_url }}"
+  {% endif %}
+  {% if module.standard_button.link.open_in_new_tab %}
+    target="_blank"
+  {% endif %}
+  {% if module.standard_button.link.rel %}
+    rel="{{ module.standard_button.link.rel|escape_attr }}"
+  {% endif %}
+  >
+ {{ module.standard_button.text }}
+</a>
+{% endif %}
